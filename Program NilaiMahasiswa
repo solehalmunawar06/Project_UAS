@@ -1,0 +1,51 @@
+package uas;
+
+import java.util.Scanner;
+
+public class NilaiMahasiswa {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // 1. Membuat array untuk menyimpan 10 nilai
+        int[] nilai = new int[10];
+
+        // 2. Input 10 nilai mahasiswa
+        System.out.println("Masukkan 10 nilai mahasiswa:");
+        for (int i = 0; i < nilai.length; i++) {
+            System.out.print("Nilai ke-" + (i + 1) + ": ");
+            nilai[i] = input.nextInt();
+        }
+
+        // 3. Mencari nilai tertinggi, terendah, dan total
+        int tertinggi = nilai[0];
+        int terendah = nilai[0];
+        int total = 0;
+
+        for (int i = 0; i < nilai.length; i++) {
+            if (nilai[i] > tertinggi) {
+                tertinggi = nilai[i];
+            }
+            if (nilai[i] < terendah) {
+                terendah = nilai[i];
+            }
+            total += nilai[i];
+        }
+
+        // 4. Menghitung rata-rata
+        double rataRata = (double) total / nilai.length;
+
+        // 5. Menampilkan hasil
+        System.out.println("\n===== HASIL ANALISIS =====");
+        System.out.println("Nilai Tertinggi  : " + tertinggi);
+        System.out.println("Nilai Terendah   : " + terendah);
+        System.out.printf("Rata-rata        : %.1f\n", rataRata);
+
+        // 6. Menampilkan nilai yang berada di atas rata-rata
+        System.out.println("Nilai di atas rata-rata:");
+        for (int i = 0; i < nilai.length; i++) {
+            if (nilai[i] > rataRata) {
+                System.out.println("  " + nilai[i]);
+            }
+        }
+    }
+}
