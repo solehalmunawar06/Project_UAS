@@ -1,0 +1,109 @@
+package uas;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class DataMahasiswa {
+
+    // Class inner untuk menyimpan data mahasiswa
+    static class Mahasiswa {
+        String nim;
+        String nama;
+        String prodi;
+
+        // Constructor
+        Mahasiswa(String nim, String nama, String prodi) {
+            this.nim = nim;
+            this.nama = nama;
+            this.prodi = prodi;
+        }
+    }
+
+    // ArrayList sebagai tempat penyimpanan data (database sementara)
+    static ArrayList<Mahasiswa> daftarMahasiswa = new ArrayList<>();
+    static Scanner input = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int pilihan;
+
+        do {
+            System.out.println("\n===== MENU DATA MAHASISWA =====");
+            System.out.println("1. Input Data Mahasiswa");
+            System.out.println("2. Tampilkan Data Mahasiswa");
+            System.out.println("3. Cari Data Mahasiswa Berdasarkan NIM");
+            System.out.println("4. Keluar (Kembali)");
+            System.out.print("Pilih menu (1-4): ");
+            pilihan = input.nextInt();
+            input.nextLine(); // membersihkan newline
+
+            switch (pilihan) {
+                case 1:
+                    inputData();
+                    break;
+                case 2:
+                    tampilData();
+                    break;
+                case 3:
+                    cariData();
+                    break;
+                case 4:
+                    System.out.println("Keluar dari menu data mahasiswa.");
+                    break;
+                default:
+                    System.out.println("Pilihan tidak valid!");
+            }
+        } while (pilihan != 4);
+    }
+
+    // Method untuk input data
+    static void inputData() {
+        System.out.print("Masukkan NIM: ");
+        String nim = input.nextLine();
+        System.out.print("Masukkan Nama: ");
+        String nama = input.nextLine();
+        System.out.print("Masukkan Program Studi: ");
+        String prodi = input.nextLine();
+
+        // Membuat objek Mahasiswa baru dan menambahkannya ke ArrayList
+        daftarMahasiswa.add(new Mahasiswa(nim, nama, prodi));
+        System.out.println("Data berhasil ditambahkan!");
+    }
+
+    // Method untuk menampilkan semua data
+    static void tampilData() {
+        if (daftarMahasiswa.isEmpty()) {
+            System.out.println("Belum ada data mahasiswa.");
+            return;
+        }
+
+        System.out.println("\n===== DAFTAR MAHASISWA =====");
+        for (Mahasiswa m : daftarMahasiswa) {
+            System.out.println("NIM   : " + m.nim);
+            System.out.println("Nama  : " + m.nama);
+            System.out.println("Prodi : " + m.prodi);
+            System.out.println("---------------------------");
+        }
+    }
+
+    // Method untuk mencari data berdasarkan NIM
+    static void cariData() {
+        System.out.print("Masukkan NIM yang dicari: ");
+        String cariNIM = input.nextLine();
+
+        boolean ditemukan = false;
+        for (Mahasiswa m : daftarMahasiswa) {
+            if (m.nim.equalsIgnoreCase(cariNIM)) {
+                System.out.println("\nData ditemukan:");
+                System.out.println("NIM   : " + m.nim);
+                System.out.println("Nama  : " + m.nama);
+                System.out.println("Prodi : " + m.prodi);
+                ditemukan = true;
+                break; // keluar dari loop karena sudah ketemu
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Mahasiswa dengan NIM " + cariNIM + " tidak ditemukan.");
+        }
+    }
+}
